@@ -2,7 +2,7 @@
 
 DSH Web 的紧凑 Git 状态插件，参考 ccstatusline-zh 的 Git widgets。显示位置可在设置页切换：侧边栏底部（默认）、会话顶部标题后方、对话框上方、对话框下方，或关闭。
 
-要求 DSH `>=0.2.0-rc.1 <0.4.0`（本仓库 0.2.2-local.1 起）。0.1.x 请用 `v0.2.0` 或更早的 tag。
+要求 DSH `>=0.2.0-rc.1 <0.5.0`（本仓库 0.2.3 起）。0.1.x 请用 `v0.2.0` 或更早的 tag。
 
 显示格式：
 
@@ -38,15 +38,14 @@ DSH 启动时会校验插件 `package.json` 中所有 `@deepseek-ai/dsh*` peer �
 
 | DSH 版本线 | 可用插件版本 |
 | --- | --- |
-| `>=0.2.0-rc.1 <0.4.0` | 0.2.2-local.1（本机副本，已在 DSH 0.3.0-rc.2 核对插槽、客户端模块与服务端接口） |
-| `>=0.2.0-rc.1 <0.3.0` | 上游 0.2.1 |
+| `>=0.2.0-rc.1 <0.5.0` | 0.2.3 起（已在 DSH 0.4.0-alpha.1 核对插槽、客户端模块与服务端接口） |
+| `>=0.2.0-rc.1 <0.4.0` | 0.2.2-local.1（已在 DSH 0.3.0-rc.2 核对） |
+| `>=0.2.0-rc.1 <0.3.0` | 0.2.1 |
 | `0.1.x` | 0.2.0（注入的是已删除的 `@deepseek-ai/dsh-client-runtime`，在 0.2.x 上会被跳过） |
 
 `npm test` 里有一组兼容性回归测试，会直接调用 DSH 自己的 `evaluatePluginCompatibility`（来自 `@deepseek-ai/dsh-app-boot`）复现这道闸门，并检查 `dsh.client.inject` 的每一项在已安装的 DSH 里都是真实可注入的 Web 客户端模块——避免再次出现「升级 DSH 后插件凭空消失」。找不到 DSH 安装时该组测试自动跳过（可用 `DSH_INSTALL_DIR` 指定）。
 
 ## 安装
-
-本机 profile 以 `link:/home/pinecone/.dsh/plugin-src/dsh-git-statusline` 指向本目录，修改代码后重启 `dsh web` 生效。
 
 ① ② ③ 在 DSH 0.2.0-rc.1 + pnpm 11.21.0 上实测通过，③ 安装的是同一份预构建代码。插件是纯 JavaScript，`lib/` 已随仓库提交，**不需要任何构建步骤，也不会触发 pnpm 的构建授权提示**。
 
@@ -93,6 +92,8 @@ dsh plugin --profile web remove dsh-git-statusline
 ```bash
 node --test        # 在本目录执行：8 个测试（4 个 Git 解析 + 4 个兼容性回归）
 ```
+
+在 DSH 0.4.0-alpha.1 上运行时，`node --test` 8 个测试全部通过。
 
 插件每 5 秒固定轮询一次，并在窗口重新获得焦点时立即刷新。同一时刻最多一个进行中的请求（客户端并发去重）。Git 命令均为只读操作，设置 `GIT_OPTIONAL_LOCKS=0`。
 
